@@ -67,6 +67,12 @@ body:not([data-view="home"]) .wall i,body.win-open .wall i{animation-play-state:
 .wall i:nth-of-type(3){--bc:var(--pink);right:-15vmax;bottom:-35vmax;animation-duration:52s}
 @keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.15)}}
 .wall canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the desk follows the visitor's clock: a cool morning, plain day, warm evening, blue night */
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s,background 1.2s}
+body[data-tod="morning"] .wall::after{opacity:1;background:linear-gradient(180deg,rgba(214,232,255,.28),rgba(255,247,232,.18))}
+body[data-tod="evening"] .wall::after{opacity:1;background:linear-gradient(180deg,rgba(255,176,120,.22),rgba(255,120,160,.16))}
+body[data-tod="night"] .wall::after{opacity:1;background:linear-gradient(180deg,rgba(24,30,78,.34),rgba(48,36,92,.26))}
+body[data-tod="night"] .hero p{color:rgba(10,10,20,.62)}
 [data-theme="dark"] .wall{background:#000}
 [data-theme="dark"] .wall img,[data-theme="dark"] .wall i{opacity:0}
 
@@ -106,6 +112,9 @@ body:not([data-view="home"]) .wall i,body.win-open .wall i{animation-play-state:
 #view{position:fixed;inset:var(--bar-h) 0 0 0;z-index:1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 #view::-webkit-scrollbar{display:none}
 #home.iris{animation:iris .8s var(--ease)}
+body.home-seen #home .hero h1 span,body.home-seen #home .hero p,body.home-seen #home .ico,body.home-seen #home .desk .note{animation:none}
+#home.back{animation:homeback .42s var(--ease)}
+@keyframes homeback{from{opacity:0;transform:scale(.985)}}
 @keyframes iris{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150% at 50% 0)}}
 #page.in{animation:rise .6s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}

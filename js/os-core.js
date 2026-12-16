@@ -80,6 +80,8 @@
   };
 
   OS.theme = () => { body.dataset.theme = 'light'; };
+  const tod = () => { const h = new Date().getHours(); body.dataset.tod = h >= 5 && h < 10 ? 'morning' : h < 17 && h >= 10 ? 'day' : h >= 17 && h < 20 ? 'evening' : 'night'; };
+  tod(); setInterval(tod, 5 * 60 * 1000);
 
   /* ---------- router: #work #story #contact are pages, a project id opens its window ---------- */
   let teardown = null, back = '';
@@ -91,6 +93,8 @@
     view.scrollTop = 0;
     if ($('#win').hidden) $('.dock').classList.remove('away');
     if (v !== 'home') { teardown = OS.pages[v](page) || null; page.classList.remove('in'); void page.offsetWidth; page.classList.add('in'); }
+    if (v === 'home' && body.classList.contains('home-seen') && !still) { homeEl.classList.remove('back'); void homeEl.offsetWidth; homeEl.classList.add('back'); }
+    if (v !== 'home' && !body.classList.contains('home-seen')) body.classList.add('home-seen');
     OS.home.wake(v === 'home');
     $$('[data-menu]').forEach(a => a.toggleAttribute('aria-current', a.dataset.menu === v));
     $$('.sw [data-view-go]').forEach(b => b.setAttribute('aria-pressed', (v === 'work') === (b.dataset.viewGo === 'work')));
@@ -114,15 +118,26 @@
   /* ---------- project window ---------- */
   const win = $('#win'), wbody = $('.win-body', win), dock = $('.dock');
   let winId = '', winDown = null, lastXY = [innerWidth / 2, innerHeight * .6];
-  addEventListener('pointerdown', e => { lastXY = [e.clientX, e.clientY]; }, true);
+  let srcEl = null;
+  addEventListener('pointerdown', e => { lastXY = [e.clientX, e.clientY]; srcEl = e.target.closest ? e.target.closest('.ico[data-id] .obj, [data-open] img, [data-open], a.af .af3, .show figure, .ql-pic, .dk') : null; }, true);
+  const rectOf = () => {
+    const el = srcEl && srcEl.isConnected ? srcEl : null, r = el && el.getBoundingClientRect();
+    return r && r.width > 4 ? r : { left: lastXY[0] - 24, top: lastXY[1] - 24, width: 48, height: 48 };
+  };
+  const winAnim = (from, open) => {
+    const to = win.getBoundingClientRect();
+    const s = Math.max(from.width / to.width, from.height / to.height, .04);
+    const tx = from.left + from.width / 2 - (to.left + to.width / 2), ty = from.top + from.height / 2 - (to.top + to.height / 2);
+    const small = { transform: `translate(${tx}px,${ty}px) scale(${s})`, opacity: 0, borderRadius: '48px' }, big = { transform: 'none', opacity: 1, borderRadius: '16px' };
+    return win.animate(open ? [small, big] : [big, small], { duration: open ? 560 : 380, easing: open ? 'cubic-bezier(.2,.9,.22,1)' : 'cubic-bezier(.5,0,.75,0)' });
+  };
   function openWin(p) {
     const fresh = win.hidden;
     $('.win-title', win).innerHTML = `${p.name}<span>${p.kind}</span>`;
     if (fresh) {
       win.classList.remove('out'); win.hidden = false; body.classList.add('win-open');
-      const r = win.getBoundingClientRect();
-      win.style.setProperty('--ox', clamp((lastXY[0] - r.left) / r.width) * 100 + '%');
-      win.style.setProperty('--oy', clamp((lastXY[1] - r.top) / r.height) * 100 + '%');
+      win.style.animation = 'none';
+      if (!still) { win._from = rectOf(); winAnim(win._from, true); }
     }
     if (winId !== p.id) {
       winDown && winDown(); wbody.scrollTop = 0;
@@ -135,8 +150,13 @@
   }
   function closeWin() {
     if (win.hidden) return;
-    win.classList.add('out'); dock.classList.remove('away'); body.classList.remove('win-open');
-    setTimeout(() => { win.hidden = true; win.classList.remove('out'); winDown && winDown(); winDown = null; wbody.innerHTML = ''; winId = ''; OS.theme(); }, still ? 0 : 280);
+    dock.classList.remove('away'); body.classList.remove('win-open');
+    const done = () => { win.hidden = true; winDown && winDown(); winDown = null; wbody.innerHTML = ''; winId = ''; OS.theme(); };
+    if (still) return done(), OS.home.wake(OS.view_ === 'home');
+    /* shrink back into its icon if that icon is on screen, else into where it came from */
+    const ic = OS.view_ === 'home' && $(`.ico[data-id="${winId}"] .obj`), ir = ic && ic.getBoundingClientRect();
+    const a = winAnim(ir && ir.width > 4 ? ir : (win._from || rectOf()), false);
+    a.onfinish = done;
     OS.home.wake(OS.view_ === 'home');
   }
   const leaveWin = () => OS.go(back || 'top');
