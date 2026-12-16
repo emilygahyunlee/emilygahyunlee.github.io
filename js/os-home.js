@@ -211,7 +211,7 @@
 
   /* ================= work dial: turned like an aperture ring ================= */
   const dial = $('#dial'); let dIdx = 0, dShown = 0, dRaf = 0, dOpen = false;
-  const DSTEP = 15;
+  const DSTEP = 15; let dR = 0;
   const FSTOP = ['f/1.4', 'f/2', 'f/2.8', 'f/4', 'f/5.6', 'f/8', 'f/11', 'f/16', 'f/22'];
   function buildDial() {
     const ticks = Array.from({ length: 144 }, (_, i) => { const big = i % 6 === 0; return `<line x1="${big ? 478 : 486}" y1="0" x2="496" y2="0" transform="rotate(${i * 2.5})" stroke="#fff" stroke-opacity="${big ? .8 : .3}" stroke-width="${big ? 1.6 : 1}"/>`; }).join('');
@@ -267,7 +267,7 @@
     dRaf = 0; if (!dOpen) return;
     dShown = still ? dIdx : lerp(dShown, dIdx, .16);
     if (Math.abs(dShown - dIdx) < .001) dShown = dIdx;
-    const R = $('.ring', dial).offsetWidth / 2;
+    const R = dR || (dR = $('.ring', dial).offsetWidth / 2);
     $$('li', dial).forEach((li, k) => { const a = (k - dShown) * DSTEP; li.style.transform = `rotate(${a}deg) translateX(${R}px)`; li.style.opacity = clamp(1.3 - Math.abs(a) / 70); });
     $('.ring svg', dial).style.transform = `rotate(${-dShown * DSTEP}deg)`;
     blades(1 - dShown / Math.max(1, N - 1) * .8, -dShown * .5);
@@ -275,11 +275,11 @@
   }
   OS.dial = {
     isOpen: () => dOpen,
-    open() { dOpen = true; dial.hidden = false; document.body.dataset.theme = 'dark'; OS.ql.hide(true); setD(dIdx, true); dShown = dIdx - 2; dFrame(); $('.dial-x', dial).focus({ preventScroll: true }); },
-    close() { if (!dOpen) return; dOpen = false; dial.hidden = true; OS.theme(); },
+    open() { dOpen = true; dial.hidden = false; dR = 0; document.body.classList.add('dial-open'); P.forEach(q => { const im = new Image(); im.src = OS.thumb(q); im.decode && im.decode().catch(() => {}); }); document.body.dataset.theme = 'dark'; OS.ql.hide(true); setD(dIdx, true); dShown = dIdx - 2; dFrame(); $('.dial-x', dial).focus({ preventScroll: true }); },
+    close() { if (!dOpen) return; dOpen = false; dial.hidden = true; document.body.classList.remove('dial-open'); OS.theme(); },
     toggle() { dOpen ? this.close() : this.open(); }
   };
-  addEventListener('resize', () => { if (dOpen && !dRaf) dRaf = requestAnimationFrame(dFrame); });
+  addEventListener('resize', () => { dR = 0; if (dOpen && !dRaf) dRaf = requestAnimationFrame(dFrame); });
 
   function noteDrag() {
     const nt = $('.desk .note'); if (!nt) return;

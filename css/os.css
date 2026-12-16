@@ -256,7 +256,11 @@ body:not([data-view="home"]) .wall i,body.win-open .wall i{animation-play-state:
 [data-theme="dark"] .dock hr{background:rgba(255,255,255,.25)}
 
 /* ---------- 11 work dial ---------- */
-#dial{position:fixed;inset:var(--bar-h) 0 0 0;z-index:55;background:rgba(0,0,0,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;overflow:hidden;animation:dialin .5s var(--ease);--D:min(150vh,1180px)}
+#dial{position:fixed;inset:var(--bar-h) 0 0 0;z-index:55;background:rgba(6,6,8,.95);contain:layout paint;color:#fff;overflow:hidden;animation:dialin .5s var(--ease);--D:min(150vh,1180px)}
+/* while the dial is up, nothing underneath keeps painting */
+body.dial-open #view,body.dial-open .dock,body.dial-open #ntf,body.dial-open #ntfTab{visibility:hidden;transition:visibility 0s .5s}
+body.dial-open .wall i,body.dial-open #home *{animation-play-state:paused!important}
+.show img{will-change:transform}
 @keyframes dialin{from{clip-path:circle(0 at 0 50%)}to{clip-path:circle(160% at 0 50%)}}
 .ring{position:absolute;left:calc(var(--D)*-.62);top:50%;width:var(--D);height:var(--D);margin-top:calc(var(--D)/-2);border-radius:50%;touch-action:none}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
