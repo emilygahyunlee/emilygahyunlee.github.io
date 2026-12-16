@@ -419,3 +419,13 @@
   .mech-steps{left:16px;right:16px;width:auto;bottom:16px}
   .mexp{left:12px;right:12px;width:auto;top:40%;border-radius:10px}
 }
+
+/* project facts, right under the one-line summary */
+.pj-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:30px;max-width:900px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.pj-facts div{padding:14px 0 0}
+.pj-facts dt{font-size:12.5px;color:var(--soft);margin-bottom:4px}
+.pj-facts dd{font-size:14.5px;line-height:1.45;max-width:34ch}
+@media (max-width:760px){
+  .pj-facts{grid-template-columns:1fr 1fr;gap:0 18px}
+  .pj-facts div:last-child{grid-column:1/-1}
+}

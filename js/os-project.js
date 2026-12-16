@@ -62,7 +62,7 @@
   }
 
   const next = p => { const i = P.indexOf(p), n = P[(i + 1) % P.length]; return `<a class="pj-next" href="#${n.id}" data-cur="Next" style="--na:${n.bg};--ni:${n.ink}"><div><small>Next project</small><strong>${n.name}</strong></div><img src="img/${n.cut ? 'x-' + n.cut : n.pane}.webp" alt="" draggable="false"></a>`; };
-  const hero = p => `<header class="pj-hero"><p class="pj-kind">${p.kind}, ${p.year}</p><h1 aria-label="${p.name}">&nbsp;</h1><p class="pj-line">${p.line}</p>
+  const hero = p => `<header class="pj-hero"><p class="pj-kind">${p.kind}, ${p.year}</p><h1 aria-label="${p.name}">&nbsp;</h1><p class="pj-line">${p.line}</p>${p.facts ? `<dl class="pj-facts rv">${p.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>` : ''}
       <figure class="pj-heroimg rv${p.heroR < 1 ? ' tall' : ''}">${im(p.hero, p.name + ', final render', true, p.heroR)}</figure></header>`;
 
   /* ================= shoes ================= */

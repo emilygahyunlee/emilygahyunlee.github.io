@@ -12,6 +12,7 @@ window.SITE = {
   },
   projects: [
     {
+      facts: [['Role', 'Designer, solo'], ['Course', 'SNKR 375, SCAD, Fall 2026'], ['Made', '30 upper and 10 tooling ideations, outsole, CMF, renders']],
       id: 'aplomb', research: ['u-aplomb-1', 'u-aplomb-2', 'u-aplomb-3'], researchBy: ['eedgar ivann', 'Brendan Sapp', 'Jametlene Reskp'], then: 'Wear-test the outsole with first-time players, then tighten the tech pack for a small sample run.', name: 'Aplomb', kind: 'Pickleball shoe', year: '2026',
       bg: '#D4E157', ink: '#15170A', cut: 'aplomb', hero: 'h-aplomb', heroR: 1600 / 893,
       line: 'A steady first step, not the riskiest one.',
@@ -55,6 +56,7 @@ window.SITE = {
       process: ['p-aplomb-1', 'p-aplomb-2']
     },
     {
+      facts: [['Role', 'Designer, solo'], ['Course', 'SNKR 375, SCAD, Fall 2026'], ['Made', '20 upper sketches, outsole, callout sheet, renders']],
       id: 'marrow', research: ['u-marrow-1', 'u-marrow-2', 'u-marrow-3'], researchBy: ['Jezael Melgoza', 'Gijs Coolen', 'Harley-Davidson'], then: 'Build the dock latch at full scale and test the release and SOS flow with real riders.', name: 'Marrow', kind: 'E-moto riding boot', year: '2026',
       bg: '#1B3BD1', ink: '#F4F6FF', cut: 'marrow', hero: 'h-marrow', heroR: 1600 / 893,
       line: 'Holds on while you ride. Lets go when it matters.',
@@ -98,6 +100,7 @@ window.SITE = {
       process: []
     },
     {
+      facts: [['Role', 'Designer, solo'], ['Course', 'SNKR 375, SCAD, Fall 2026'], ['Made', '20 upper sketches, construction layers, storyboard, 3 colorways, renders']],
       id: 'alias', research: ['u-alias-1', 'u-alias-2', 'u-alias-3'], researchBy: ['Patrick Tomasso', 'Wolfgang Hasselmann', 'Andre Benz'], then: 'Mock it up on a last and check how the hidden details read in motion, out on real streets.', name: 'Alias', kind: 'Running shoe', year: '2026',
       bg: '#4A0E19', ink: '#FBF1F2', cut: 'alias', hero: 'h-alias', heroR: 1600 / 893,
       line: 'A running shoe with a cover story.',
@@ -140,6 +143,7 @@ window.SITE = {
       timelineNote: 'Told at shoe level: no face, no character. A design assumption, not film canon.'
     },
     {
+      facts: [['Role', 'Designer, solo'], ['Course', 'SNKR 375, SCAD, Fall 2026'], ['Made', '20 upper sketches, mechanism prototype studies, renders']],
       id: 'interval', research: ['u-interval-1', 'u-interval-2', 'u-interval-3'], researchBy: ['Yns Plt', 'Chaewool Kim', 'Taylor Kopel'], then: 'Prototype the pull loop in a wearable sample and time rest-to-send switches at the gym.', name: 'Zenist Interval', kind: 'Climbing shoe', year: '2026',
       bg: '#2EC4E6', ink: '#06222E', cut: 'interval', hero: 'h-interval', heroR: 1600 / 893,
       line: 'The rest is part of the send.',
@@ -174,6 +178,7 @@ window.SITE = {
       process: []
     },
     {
+      facts: [['Role', 'Designer, solo'], ['Course', 'SNKR 375, SCAD, Fall 2026'], ['Made', '20 upper and tooling ideations, 2 seasonal versions, campaign film']],
       id: 'ukki', research: ['u-ukki-1', 'u-ukki-2', 'u-ukki-3'], researchBy: ['Bob Brewer', 'Igor Karimov', 'Krzysztof Hepner'], then: 'Sample the folds and fur in real materials and shoot the winter and summer pair as one family.', name: 'Ukki 02', kind: 'Mule', year: '2026',
       bg: '#F6C62F', ink: '#33200F', cut: 'ukki', hero: 'h-ukki', heroR: 893 / 1600,
       line: 'Gentle outside. Monkey inside.',

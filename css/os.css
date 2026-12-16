@@ -488,3 +488,45 @@ body.dial-open .wall i,body.dial-open #home *{animation-play-state:paused!import
 .cm-act button:focus-visible,.cm-row input:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
 @media (max-width:520px){.cm-act{flex-wrap:wrap}.cm-act span{display:none}.cm-act button{flex:1}}
 .note.drag{cursor:grabbing}
+
+/* Read me: one-click way in */
+#ntf .ntf-k{margin-top:10px;color:var(--ink);font-weight:600;font-size:12px}
+#ntf .ntf-go{display:flex;gap:6px;margin-top:7px}
+#ntf .ntf-go button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px 6px;border-radius:11px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);transition:transform .25s var(--spring),background .2s}
+#ntf .ntf-go button:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
+#ntf .ntf-go button:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+#ntf .ntf-go img{height:30px;width:100%;object-fit:contain}
+#ntf .ntf-go span{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* phone home: a plain list instead of a scattered desk */
+.mlist{display:none}
+@media (max-width:760px){
+  #ntf,#ntfTab{display:none!important}
+  .desk{height:auto;min-height:calc(var(--vh) - 1px);overflow:visible;padding:0 14px 120px;touch-action:auto;user-select:auto;-webkit-user-select:auto}
+  .desk .ico,.desk .fd{display:none!important}
+  .desk .hero{position:relative;left:auto;top:auto;transform:none;padding:26px 0 18px}
+  .desk .hero h1{font-size:17vw}
+  .mlist{display:block;background:rgba(255,255,255,.62);border-radius:22px;padding:16px 14px 8px;box-shadow:0 18px 40px -24px rgba(20,20,50,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
+  .mlist h2{font:700 22px/1 var(--disp);letter-spacing:-.03em;padding:2px 4px 10px}
+  .mlist ol{list-style:none;margin:0;padding:0}
+  .mlist li+li{border-top:1px solid rgba(20,20,40,.08)}
+  .mlist li button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;text-align:left;color:var(--ink);border-radius:12px}
+  .mlist li button:active{background:rgba(20,20,40,.05)}
+  .mlist i{font-style:normal;font-size:11px;color:var(--soft);width:18px;font-variant-numeric:tabular-nums}
+  .mlist .mth{flex:none;width:76px;height:52px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.7);overflow:hidden}
+  .mlist .mth img{max-width:92%;max-height:86%;object-fit:contain}
+  .mlist .mth img.cov{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+  .mlist .mtx{display:flex;flex-direction:column;min-width:0}
+  .mlist b{font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .mlist small{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mlinks{display:flex;gap:8px;padding:12px 4px 8px}
+  .mlinks a{flex:1;text-align:center;height:38px;line-height:38px;border-radius:999px;background:rgba(20,20,40,.06);font-size:13.5px;font-weight:550}
+  .desk .note{position:relative;left:auto;top:auto;translate:none;width:auto;margin:14px 0 0;animation:none}
+}
+/* phone archive: photos already out, one tap opens */
+@media (max-width:760px) and (hover:none){
+  .af .af3{transform:rotateY(-4deg) translateZ(40px) translateY(-7px)}
+  .af .af-ph{opacity:1;transform:translateZ(46px) translateY(-34%) scale(.86)}
+  .agrid{row-gap:52px}
+  .af .af-front{transform:translateZ(16px) rotateX(-24deg)}
+}

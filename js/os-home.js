@@ -11,6 +11,7 @@
   const SPOT = { aplomb: [13, 22, 180, -8], ukki: [37, 13, 150, 4], marrow: [87, 22, 100, 6], alias: [79, 68, 190, -5], interval: [22, 66, 175, 7], realneon: [93, 46, 112, -4], resonance: [6, 44, 76, 5] };
   const MSPOT = { aplomb: [20, 32], marrow: [50, 31], alias: [80, 33], interval: [20, 46], ukki: [50, 45], realneon: [80, 46], resonance: [20, 60] };
   const FOLDER = [['work', 'Work', '#3b9bff', 63, 13, 50, 60], ['story', 'Story', '#ff6fb0', 9, 84, 80, 60], ['contact', 'Contact', '#8fd400', 91, 84, 20, 73]];
+  const START = ['alias', 'interval', 'marrow'];
   const MAILPOS = { d: [30, 83], m: [80, 73] };
   const GLYPH = { work: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h16v10H4zM9 9V6h6v3"/></svg>', story: '<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="8"/></svg>', contact: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11c0-4 3.600-6.500 8-6.500s8 2.500 8 6.500-3.600 6.500-8 6.500c-1 0-2-.1-2.900-.4L5 19l1-3.300C4.700 14.600 4 12.900 4 11z"/></svg>' };
   const MAIL = `<svg viewBox="0 0 64 47" aria-hidden="true"><defs><linearGradient id="mlA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdff" stop-opacity=".95"/><stop offset="1" stop-color="#dfe3ee" stop-opacity=".88"/></linearGradient></defs>
@@ -25,11 +26,17 @@
         ${P.filter(p => SPOT[p.id] && p.desk !== false).map((p, i) => `<button type="button" class="ico${p.cut ? '' : ' pic'}" data-id="${p.id}" data-cur="Preview" style="--i:${i}"><span class="obj">${pic(p)}</span><b>${p.name}</b></button>`).join('')}
         ${FOLDER.map((f, i) => `<button type="button" class="ico dir" data-go="${f[0]}" data-cur="Open" style="--w:92;--c:${f[2]};--i:${N + i}"><span class="obj"><span class="fold"><i>${GLYPH[f[0]]}</i></span></span><b>${f[1]}</b></button>`).join('')}
         <a class="ico dir mail" href="mailto:${S.email}" data-cur="Write" style="--w:92;--i:${N + 3}"><span class="obj">${MAIL}</span><b>Email</b></a>
+        <section class="mlist" aria-label="Work">
+          <h2>Work</h2>
+          <ol>${P.map((p, i) => `<li><button type="button" data-open="${p.id}"><i>${String(i + 1).padStart(2, '0')}</i><span class="mth">${p.cut ? `<img src="img/t-x-${p.cut}.webp" alt="" loading="lazy" draggable="false">` : `<img src="img/t-${p.pane}.webp" alt="" loading="lazy" draggable="false" class="cov">`}</span><span class="mtx"><b>${p.name}</b><small>${p.kind}</small></span></button></li>`).join('')}</ol>
+          <nav class="mlinks" aria-label="More"><a href="#story">Story</a><a href="#contact">Contact</a><a href="mailto:${S.email}">Email</a></nav>
+        </section>
         <div class="note glass" data-cur="Drag"><b>Open to work</b><span>Looking for 2027 footwear and industrial design internships. Always happy to talk — <a href="mailto:${S.email}">say hi</a> or grab my <a href="files/GahyunLee_Resume.pdf" target="_blank" rel="noopener">resume</a>.</span></div>
       </section>
       <section class="time" aria-label="World clock"><div class="cities" role="group" aria-label="City">${OS.CITIES.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${i === 0}">${c[0]}</button>`).join('')}</div><div class="clock" aria-hidden="true"></div><p class="time-now" aria-live="polite"></p></section>
       <footer class="foot"><span>Gahyun Lee, Atlanta</span><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a><a href="mailto:${S.email}">${S.email}</a></footer>`;
     noteDrag(); placeIcons(); desk(); clock(); buildDial();
+    $('.mlist', homeEl).addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) OS.open(b.dataset.open); });
     if (!OS.ntfDone) { OS.ntfDone = 1; setTimeout(notify, still ? 500 : 2100); }
     view.addEventListener('scroll', () => {
       if (!awake) return;
@@ -107,7 +114,7 @@
     };
     const endLasso = () => { clearTimeout(holdT); pid = null; if (!lasso) return; lasso.remove(); lasso = null; OS.selecting = false; };
     el.addEventListener('pointerdown', e => {
-      if (e.target.closest('.ico, .note') || e.button > 0) return;
+      if (e.target.closest('.ico, .note, .mlist') || e.button > 0) return;
       pid = e.pointerId; const x0 = e.clientX, y0 = e.clientY;
       if (e.pointerType === 'touch') {
         holdT = setTimeout(() => { startLasso(x0, y0); }, 320);
@@ -319,8 +326,9 @@
     if (document.getElementById('ntf')) return;
     const n = document.createElement('div');
     n.id = 'ntf'; n.className = 'glass'; n.setAttribute('role', 'status');
-    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p></div><button type="button" aria-label="Tuck the note away"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p><p class="ntf-k">Short on time? Start here.</p><div class="ntf-go">${START.map(id => { const q = byId[id]; return `<button type="button" data-open="${q.id}"><img src="img/t-x-${q.cut}.webp" alt="" draggable="false"><span>${q.name.split(" ").pop()}</span></button>`; }).join('')}</div></div><button type="button" aria-label="Tuck the note away"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     document.body.appendChild(n);
+    n.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) OS.open(b.dataset.open); });
     if (!still) ding();
     const tab = document.createElement('button');
     tab.id = 'ntfTab'; tab.type = 'button'; tab.hidden = true; tab.setAttribute('aria-label', 'Show the read-me note');

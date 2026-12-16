@@ -17,6 +17,7 @@
     page.addEventListener('click', e => { if (e.target.closest('.af.soon')) OS.toast('PUMA × SCADpro is still being filed. Coming soon.'); });
     if (!fine) page.addEventListener('click', e => {
       const a = e.target.closest('a.af'); if (!a) return;
+      if (matchMedia('(max-width:760px)').matches) return;
       if (!a.classList.contains('peek')) { e.preventDefault(); $$('.af.peek', page).forEach(x => x.classList.remove('peek')); a.classList.add('peek'); }
     });
     return () => {};
