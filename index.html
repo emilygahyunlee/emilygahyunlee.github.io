@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101014'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='800' fill='white' text-anchor='middle' letter-spacing='-2'%3Egl%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Portfolio of Gahyun (Emily) Lee — industrial design student at SCAD, footwear first.">
+<meta property="og:title" content="gahyun lee™ — Industrial Designer">
+<meta property="og:description" content="Footwear-first industrial design portfolio. Seven projects, filed by hand.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/h-aplomb.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>Gahyun Lee, Industrial Designer</title>
+<meta name="claude:search" content="Portfolio of Gahyun Lee, an industrial design student in Atlanta who designs footwear. It opens like a laptop starting up, then shows a translucent desktop with project files to hover, drag, select and open, a dock, and an orbit view of high renders. It also has a folder stack of work, her story, a world clock and a contact page where message bubbles fall into a pile.">
+<meta name="description" content="Industrial design portfolio of Gahyun Lee: footwear and the systems around it.">
+<link rel="preload" href="fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/project.css">
+</head>
+<body data-view="home" data-mode="desktop" data-theme="light" class="booting">
+
+<!-- start-up screen: about two seconds, like a computer waking -->
+<div id="boot" aria-hidden="true"><div class="boot-face"></div><i class="boot-bar"><b></b></i></div>
+
+<!-- wallpaper: sits behind everything, never scrolls -->
+<div class="wall" aria-hidden="true"><img src="img/wall.webp" alt=""><i></i><i></i><i></i><canvas id="trail"></canvas></div>
+
+<!-- menu bar: fixed strip. Page content scrolls in #view below it and never passes under it. -->
+<header class="bar">
+  <a class="wm" href="#top" aria-label="Gahyun Lee, home" data-cur="Home">gahyun lee<sup>TM</sup></a>
+  <div class="sw glass" role="group" aria-label="View"><i class="sw-th" aria-hidden="true"></i><button type="button" data-view-go="home" aria-pressed="true">Desktop</button><button type="button" data-view-go="work" aria-pressed="false">Archive</button></div>
+  <nav class="menus" aria-label="Main">
+    <button type="button" data-menu="work">Work</button>
+    <a href="#story" data-menu="story">Story</a>
+    <a href="#contact" data-menu="contact">Contact</a>
+  </nav>
+  <p class="bar-time" aria-label="Time in Atlanta"><span id="barDate"></span><b id="barTime"></b></p>
+</header>
+
+<!-- the only scrolling area -->
+<main id="view" tabindex="-1">
+  <div id="home"></div>
+  <div id="page" hidden></div>
+</main>
+
+<nav class="dock" aria-label="Dock"></nav>
+<aside id="ql" hidden aria-live="polite"></aside>
+<div id="dial" hidden role="dialog" aria-modal="true" aria-label="Choose a project"></div>
+
+<!-- project window -->
+<section id="win" hidden aria-label="Project">
+  <header class="win-bar">
+    <div class="lights"><button type="button" class="l-close" aria-label="Close project"></button><button type="button" class="l-min" aria-label="Close project"></button><button type="button" class="l-full" aria-label="Toggle full size"></button></div>
+    <p class="win-title"></p>
+    <div class="win-nav"><button type="button" class="w-prev">Previous</button><button type="button" class="w-next">Next</button></div>
+  </header>
+  <div class="win-body" tabindex="-1"></div>
+</section>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><button type="button" aria-label="Close">Close</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="cur" aria-hidden="true"><b></b><em></em></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs></svg>
+
+<noscript><p style="padding:6rem 1.5rem">This portfolio needs JavaScript. Contact: ghjw0906@gmail.com</p></noscript>
+<script src="js/img.js"></script>
+<script src="js/data.js"></script>
+<script src="js/matter.min.js"></script>
+<script src="js/os-core.js"></script>
+<script src="js/os-home.js"></script>
+<script src="js/os-pages.js"></script>
+<script src="js/os-project.js"></script>
+<script>OS.start();</script>
+</body>
+</html>
