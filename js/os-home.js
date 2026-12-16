@@ -8,7 +8,7 @@
   const phone = () => view.clientWidth < 761;
 
   /* where things sit on the desktop: [x %, y %, width at 1440px, tilt]. Phones use MSPOT. */
-  const SPOT = { aplomb: [13, 22, 180, -8], ukki: [37, 13, 150, 4], marrow: [87, 22, 100, 6], alias: [79, 68, 190, -5], interval: [22, 66, 175, 7], realneon: [93, 46, 112, -4], resonance: [6, 44, 76, 5] };
+  const SPOT = { aplomb: [13, 22, 168, -8], ukki: [37, 13, 168, 4], marrow: [85, 36, 100, 6], alias: [79, 68, 168, -5], interval: [22, 66, 168, 7], realneon: [93, 53, 112, -4], resonance: [6, 44, 76, 5] };
   const MSPOT = { aplomb: [20, 32], marrow: [50, 31], alias: [80, 33], interval: [20, 46], ukki: [50, 45], realneon: [80, 46], resonance: [20, 60] };
   const FOLDER = [['work', 'Work', '#3b9bff', 63, 13, 50, 60], ['story', 'Story', '#ff6fb0', 9, 84, 80, 60], ['contact', 'Contact', '#8fd400', 91, 84, 20, 73]];
   const START = ['marrow', 'ukki', 'interval'];

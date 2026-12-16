@@ -33,9 +33,12 @@
       W = sec.offsetWidth; H = sec.offsetHeight; /* layout size: ignores the window's opening scale */ S = W < 700 ? .72 : 1;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      if (W && mode === 'drop' && dropT === 0) { sp.x = W * .62; dropY = Math.min(H * .34, 260); top = [sp.x, 0]; }
+      if (W && mode === 'drop' && dropT === 0) {
+        /* drop in at the far left, beside the text, clear of the sketch */
+        sp.x = dropX(); dropY = Math.min(H * .34, 260); top = [sp.x, 0]; }
     };
 
+    const dropX = () => { const tx = sec.querySelector('.flip-txt'); return Math.max(44 * S, (tx ? tx.offsetLeft : 120) - 70 * S); };
     const restOf = l => { const [rx, ry] = RESTS[l.i]; const [x, y] = rot(rx * S, ry * S * l.s, sp.h); return [sp.x + x, sp.y + y]; };
     const hipOf = l => { const [hx, hy] = HIPS[l.i]; const [x, y] = rot(hx * S, hy * S * l.s, sp.h); return [sp.x + x, sp.y + y]; };
     const plantAll = () => legs.forEach(l => { l.foot = restOf(l); l.t = 1; });
@@ -171,7 +174,7 @@
     const io = new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) { if (!W) size(); if (!still) kick(); else draw(); } }, { threshold: .25 });
     io.observe(sec);
     /* the window may still be opening when this runs, so size again whenever the section changes size */
-    const ro = new ResizeObserver(() => { const w0 = W; size(); if (still && !w0 && W) { sp.x = W * .62; sp.y = dropY; top = [sp.x, 0]; silk.length = 0; links.length = 0; lastAnchor = null; plantAll(); anchor(top); anchor(tail()); } draw(); });
+    const ro = new ResizeObserver(() => { const w0 = W; size(); if (still && !w0 && W) { sp.x = dropX(); sp.y = dropY; top = [sp.x, 0]; silk.length = 0; links.length = 0; lastAnchor = null; plantAll(); anchor(top); anchor(tail()); } draw(); });
     ro.observe(sec);
     const rs = () => { size(); draw(); };
     addEventListener('resize', rs);
