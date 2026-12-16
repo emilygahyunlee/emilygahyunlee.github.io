@@ -104,6 +104,11 @@
           </svg>
         </div></div></section>
       <section>${slider(p.proto, 'Mechanism prototype photo')}<p class="small note-s">${p.protoNote}</p></section>`;
+    if (p.flip) special += `<section class="flip" style="--fb:${p.bg};--fi:${p.ink}"><div class="flip-in">
+        <div class="flip-txt"><h2>Flip it over.</h2><p class="lead">${p.flip.line}</p>
+          <ol>${p.flip.points.map(f => `<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ol></div>
+        <figure class="flip-fig">${im(p.flip.img, p.name + ' outsole sketch, drawn by hand', false, p.flip.r)}<figcaption>Outsole sketch, by hand.</figcaption></figure>
+      </div></section>`;
     if (p.eyes) special += `<section><h2>Three kinds of eyes.</h2><div class="eyes">${p.eyes.map(e => `<div class="eye"><i></i><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}</div></section>`;
 
     root.innerHTML = `<article class="pj" style="--a:${p.bg};--ai:${p.ink}">
@@ -126,6 +131,7 @@
     </article>`;
 
     const stops = [arrive(root), wireHotspots(root, { sole: p.sole ? p.sole.spots : [] }), scenes(p, root)];
+    if (p.flip && OS.spider) stops.push(OS.spider($('.flip', root), still));
     stops.push(mechanism(root));
     wireSliders(root);
     stops.push(OS.typeIn($('.pj-hero h1', root), p.name, 55));

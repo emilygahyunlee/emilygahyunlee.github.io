@@ -429,3 +429,18 @@
   .pj-facts{grid-template-columns:1fr 1fr;gap:0 18px}
   .pj-facts div:last-child{grid-column:1/-1}
 }
+
+/* Alias: flip it over (the spider lives here) */
+.pj > section.flip{max-width:none;padding:0;background:var(--fb);color:var(--fi);position:relative;overflow:hidden}
+.flip-in{max-width:1180px;margin:0 auto;padding:clamp(70px,11vh,130px) clamp(20px,5vw,64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(780px,calc(var(--wvh,100vh) * .9))}
+.flip-txt h2{color:inherit}
+.flip-txt .lead{margin-top:16px;color:inherit;opacity:.78;max-width:34ch}
+.flip-txt ol{list-style:none;margin:30px 0 0;padding:0;counter-reset:f}
+.flip-txt li{padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.flip-txt b{display:block;font:600 19px/1.2 var(--disp);letter-spacing:-.015em}
+.flip-txt li span{display:block;font-size:14px;opacity:.7;margin-top:3px}
+.flip-fig{margin:0;background:#faf8f6;border-radius:14px;padding:clamp(10px,1.4vw,18px);transform:rotate(-1.2deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.flip-fig img{display:block;width:100%;height:auto;border-radius:6px}
+.flip-fig figcaption{font-size:12px;color:#6a6168;margin-top:10px}
+.spider-cv{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+@media (max-width:760px){.flip-in{grid-template-columns:1fr}.flip-fig{transform:none}}

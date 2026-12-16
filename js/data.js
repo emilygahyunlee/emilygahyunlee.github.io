@@ -117,6 +117,8 @@ window.SITE = {
       idea: 'Cling, velocity, duality. Web cords rise from the midsole struts into one hub at the tongue. Pull up and the whole upper tightens, pull down and it releases. Underfoot, fangs at the toe and a web with a pair of spider eyes at the heel. Flip it over and it’s Spider-Man.',
       made: '20 upper sketches across four axes: web structure, overlay frame, midsole windows and outsole. What changed most was how the cords and struts hold the foot, from decoration to structure. The final is sketch 17.',
       eyes: [['Spider’s eyes', 'Sealed smoked air units along the side: cushioning that stares back.'], ['Suit lenses', 'Large mesh windows backed with dark lining that ventilate the foot.'], ['Outsole eyes', 'A pair on the heel of the outsole, seen only when the foot lifts.']],
+      flip: { img: 'alias-sole-sketch', r: 680 / 540, line: 'The part nobody sees when he walks. Flip it over, and it’s Spider-Man.',
+        points: [['Fangs at the toe', 'Fang-like lugs grab the ground.'], ['A web at the heel', 'A web with a pair of spider eyes.'], ['Rough and smooth', 'A hybrid rubber pattern for wet floors.']] },
       mood: mb('alias', 6), moodLine: 'Obvious if you know. Invisible if you don’t.',
       colorLine: '',
       ways: [['All black', 'alias'], ['Black to burgundy', 'alias-burgundy'], ['Silver web', 'alias-silver']],
