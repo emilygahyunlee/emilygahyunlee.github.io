@@ -208,24 +208,24 @@
   }
 
   /* ---------- cursor ---------- */
-  const cur = $('#cur'), curB = $('b', cur), curW = $('em', cur), wall = $('.wall');
+  const cur = $('#cur'), curB = $('b', cur), curL = $('#curW'), curW = $('em', curL), wall = $('.wall');
   if (fine) {
     document.documentElement.classList.add('has-cur');
     let x = -99, y = -99, cx = x, cy = y, shown = false;
     addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       if (!shown) { shown = true; cx = x; cy = y; }
-      cur.classList.add('on');
+      cur.classList.add('on'); curL.classList.add('on');
       const t = e.target.closest ? e.target.closest('[data-cur],a,button,[role="button"]') : null;
       const word = t && t.dataset.cur || '';
-      cur.classList.toggle('word', !!word); cur.classList.toggle('link', !!t && !word);
+      cur.classList.toggle('word', !!word); cur.classList.toggle('link', !!t && !word); curL.classList.toggle('word', !!word);
       if (curW.textContent !== word && word) curW.textContent = word;
       if (!still) { wall.style.setProperty('--wx', (x / innerWidth - .5).toFixed(3)); wall.style.setProperty('--wy', (y / innerHeight - .5).toFixed(3)); }
     }, { passive: true });
     addEventListener('pointerdown', () => cur.classList.add('down'));
     addEventListener('pointerup', () => cur.classList.remove('down'));
-    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('on'));
-    (function loop() { cx = lerp(cx, x, .3); cy = lerp(cy, y, .3); cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+    document.documentElement.addEventListener('pointerleave', () => { cur.classList.remove('on'); curL.classList.remove('on'); });
+    (function loop() { cx = lerp(cx, x, .3); cy = lerp(cy, y, .3); cur.style.transform = curL.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
   }
 
   /* ---------- neon trail across the desktop wallpaper ---------- */

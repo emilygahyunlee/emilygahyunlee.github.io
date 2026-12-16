@@ -334,7 +334,7 @@
     tab.id = 'ntfTab'; tab.type = 'button'; tab.hidden = true; tab.setAttribute('aria-label', 'Show the read-me note');
     tab.innerHTML = '<i></i>Read me';
     document.body.appendChild(tab);
-    $('button', n).onclick = () => { n.classList.add('gone'); setTimeout(() => { n.hidden = true; n.classList.remove('gone'); tab.hidden = false; }, 340); };
+    $(':scope > button', n).onclick = () => { n.classList.add('gone'); setTimeout(() => { n.hidden = true; n.classList.remove('gone'); tab.hidden = false; }, 340); };
     tab.onclick = () => { tab.hidden = true; n.hidden = false; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; };
   }
 

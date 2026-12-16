@@ -394,14 +394,17 @@ body.dial-open .wall i,body.dial-open #home *{animation-play-state:paused!import
 
 /* ---------- 16 small parts ---------- */
 /* cursor: a small glass bead that grows a word over things you can act on */
-#cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .2s}
-#cur.on{opacity:1}
-#cur b{position:absolute;left:0;top:0;translate:-50% -50%;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+/* the dot sits in its own layer that blends with the page, so it always reads as the opposite of what is under it */
+#cur,#curW{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .2s}
+#cur{mix-blend-mode:difference}
+#curW{z-index:301}
+#cur.on,#curW.on{opacity:1}
+#cur b{position:absolute;left:0;top:0;translate:-50% -50%;width:14px;height:14px;border-radius:50%;background:#fff;
   transition:width .35s var(--spring),height .35s var(--spring),scale .2s}
 #cur.link b{width:46px;height:46px}
 #cur.word b{width:9px;height:9px}
-#cur em{position:absolute;left:0;top:0;translate:-50% calc(-100% - 14px);padding:8px 14px;border-radius:999px;background:rgba(17,17,20,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 12.5px/1 var(--sans);font-style:normal;white-space:nowrap;opacity:0;scale:.6;transform-origin:50% 130%;transition:opacity .2s,scale .35s var(--spring)}
-#cur.word em{opacity:1;scale:1}
+#curW em{position:absolute;left:0;top:0;translate:-50% calc(-100% - 14px);padding:8px 14px;border-radius:999px;background:rgba(17,17,20,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 12.5px/1 var(--sans);font-style:normal;white-space:nowrap;opacity:0;scale:.6;transform-origin:50% 130%;transition:opacity .2s,scale .35s var(--spring)}
+#curW.word em{opacity:1;scale:1}
 #cur.down b{scale:.72}
 #lb{position:fixed;inset:0;z-index:90;background:rgba(245,245,247,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:grid;place-items:center;padding:5vmin;animation:ql .35s var(--ease)}
 #lb img{max-width:100%;max-height:88vh;border-radius:8px;transition:transform .4s var(--ease);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
