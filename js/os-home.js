@@ -11,7 +11,7 @@
   const SPOT = { aplomb: [13, 22, 180, -8], ukki: [37, 13, 150, 4], marrow: [87, 22, 100, 6], alias: [79, 68, 190, -5], interval: [22, 66, 175, 7], realneon: [93, 46, 112, -4], resonance: [6, 44, 76, 5] };
   const MSPOT = { aplomb: [20, 32], marrow: [50, 31], alias: [80, 33], interval: [20, 46], ukki: [50, 45], realneon: [80, 46], resonance: [20, 60] };
   const FOLDER = [['work', 'Work', '#3b9bff', 63, 13, 50, 60], ['story', 'Story', '#ff6fb0', 9, 84, 80, 60], ['contact', 'Contact', '#8fd400', 91, 84, 20, 73]];
-  const START = ['alias', 'interval', 'marrow'];
+  const START = ['marrow', 'ukki', 'interval'];
   const MAILPOS = { d: [30, 83], m: [80, 73] };
   const GLYPH = { work: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h16v10H4zM9 9V6h6v3"/></svg>', story: '<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="8"/></svg>', contact: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11c0-4 3.600-6.500 8-6.500s8 2.500 8 6.500-3.600 6.500-8 6.500c-1 0-2-.1-2.900-.4L5 19l1-3.300C4.700 14.600 4 12.900 4 11z"/></svg>' };
   const MAIL = `<svg viewBox="0 0 64 47" aria-hidden="true"><defs><linearGradient id="mlA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdff" stop-opacity=".95"/><stop offset="1" stop-color="#dfe3ee" stop-opacity=".88"/></linearGradient></defs>
@@ -326,7 +326,7 @@
     if (document.getElementById('ntf')) return;
     const n = document.createElement('div');
     n.id = 'ntf'; n.className = 'glass'; n.setAttribute('role', 'status');
-    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p><p class="ntf-k">Short on time? Start here.</p><div class="ntf-go">${START.map(id => { const q = byId[id]; return `<button type="button" data-open="${q.id}"><img src="img/t-x-${q.cut}.webp" alt="" draggable="false"><span>${q.name.split(" ").pop()}</span></button>`; }).join('')}</div></div><button type="button" aria-label="Tuck the note away"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p><p class="ntf-k">Short on time? Start here.</p><div class="ntf-go">${START.map(id => { const q = byId[id]; return `<button type="button" data-open="${q.id}"><img src="img/t-x-${q.cut}.webp" alt="" draggable="false"><span>${q.name.replace('Zenist ', '')}</span></button>`; }).join('')}</div></div><button type="button" aria-label="Tuck the note away"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     document.body.appendChild(n);
     n.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) OS.open(b.dataset.open); });
     if (!still) ding();
