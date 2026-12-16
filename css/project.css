@@ -283,10 +283,10 @@
 .moods figure{position:absolute;border-radius:10px;overflow:hidden;rotate:var(--rr,0deg);box-shadow:0 20px 36px -18px rgba(0,0,0,.5);transition:opacity .55s var(--ease),transform .7s var(--ease);transform:translateY(calc(var(--p,0)*var(--fl,1)*-34px))}
 .moods img{width:100%;height:100%;object-fit:cover}
 .scn-pin:not([data-scene="mood"]) .moods figure{opacity:0;transform:translateY(-44px) scale(.94);pointer-events:none}
-.scn-shoe{position:absolute;left:50%;top:56%;width:min(58%,720px);translate:-50% -50%;z-index:3;transition:opacity .55s var(--ease),left .75s var(--ease),top .75s var(--ease),width .75s var(--ease)}
+.scn-shoe{position:absolute;left:50%;top:56%;width:min(58%,720px,calc(var(--wvh,100vh)*.6*var(--sr,2)));translate:-50% -50%;z-index:3;transition:opacity .55s var(--ease),left .75s var(--ease),top .75s var(--ease),width .75s var(--ease)}
 .scn-pin[data-scene="mood"] .scn-shoe{opacity:0;top:64%;pointer-events:none}
-.scn-pin[data-scene="details"] .scn-shoe{left:36%;width:min(50%,620px)}
-.scn-pin[data-scene="color"] .scn-shoe{top:44%;width:min(52%,640px)}
+.scn-pin[data-scene="details"] .scn-shoe{left:36%;width:min(50%,620px,calc(var(--wvh,100vh)*.64*var(--sr,2)))}
+.scn-pin[data-scene="color"] .scn-shoe{top:42%;width:min(52%,640px,calc(var(--wvh,100vh)*.44*var(--sr,2)))}
 .scn .cut{width:100%;filter:drop-shadow(0 34px 30px rgba(0,0,0,.35));transition:opacity .25s}
 .scn .cut.swap{opacity:0}
 .scn .dots{position:absolute;inset:0}
@@ -336,7 +336,7 @@
 
 @media (max-width:760px){
   .scn-copy{max-width:82%}
-  .scn-pin[data-scene="details"] .scn-shoe,.scn-shoe{left:50%;width:88%;top:42%}
+  .scn-pin[data-scene="details"] .scn-shoe,.scn-shoe{left:50%;width:min(88%,calc(var(--wvh,100vh)*.42*var(--sr,2)));top:42%}
   .scn .leader{display:none}
   .anno{left:12px;right:12px;top:auto;bottom:16px;translate:none;width:auto;grid-template-columns:86px 1fr;align-items:start;gap:12px}
   .scn-pin:not([data-scene="details"]) .anno{translate:0 26px}
@@ -396,4 +396,26 @@
 @media (max-width:760px){
   .pains-wrap{grid-template-columns:1fr}
   .duo-im img{max-height:300px}
+}
+
+/* Interval: exploded mechanism, pinned (restored from the earlier version) */
+.pj > section.mech{padding:0;max-width:none;background:var(--bg);color:var(--ink);position:relative}
+.mech-pin{position:sticky;top:0;height:var(--wvh,100vh);overflow:hidden;--k:0}
+.mech-h{position:absolute;left:clamp(20px,4vw,64px);top:clamp(28px,6vh,64px);z-index:3;font-size:clamp(34px,5vw,80px);letter-spacing:-.045em;line-height:.95}
+.mech-steps{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(20px,7vh,72px);width:min(30%,380px);z-index:3;list-style:none;margin:0;padding:0}
+.mech-steps li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);opacity:.3;transition:opacity .4s}
+.mech-steps li.on{opacity:1}
+.mech-steps b{display:block;font:600 24px/1.1 var(--disp);letter-spacing:-.02em}
+.mech-steps span{display:block;font-size:13px;margin-top:4px;max-width:36ch;line-height:1.45}
+.mexp{position:absolute;right:3%;top:54%;width:min(64%,calc(var(--wvh,100vh) * .74 * 1.791));aspect-ratio:2560/1429;transform:translateY(-50%);background:#d9d6d6;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.mexp img{position:absolute;display:block;max-width:none;pointer-events:none}
+.mexp .base{inset:0;width:100%;height:100%}
+.mexp .sole{left:17.578%;top:65.29%;width:65.23%;height:auto;transform:translateY(calc((1 - var(--k))*-22%)) rotate(calc((1 - var(--k))*-.8deg));transform-origin:50% 100%;filter:drop-shadow(0 calc(var(--k)*20px) 14px rgba(0,0,0,calc(var(--k)*.3)))}
+.mexp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mexp .pt{fill:#fff;stroke:#111;stroke-width:.25;opacity:var(--mc,0);transform-box:fill-box;transform-origin:center;transform:scale(calc(.6 + var(--mc,0)*.4))}
+.mexp .tx{font:600 1.5px var(--sans);letter-spacing:.06px;fill:#111;opacity:var(--mc,0)}
+@media (max-width:760px){
+  .mech-h{top:24px}
+  .mech-steps{left:16px;right:16px;width:auto;bottom:16px}
+  .mexp{left:12px;right:12px;width:auto;top:40%;border-radius:10px}
 }

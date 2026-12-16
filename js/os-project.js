@@ -91,11 +91,19 @@
     if (p.flow) special += `<section><h2>Dock. Release. Signal.</h2><p class="lead" style="margin-top:18px">Connected while you ride, separated the moment it matters.</p>
       <div class="play"><div class="steps" data-steps="flow">${p.flow.map((f, i) => `<button type="button" data-s="${i}" aria-pressed="${i === 0}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join('')}</div>
       <div class="scene" data-s="0"><p class="tag">${p.flowNote}</p><i class="peg"></i>${im('x-' + p.cut, 'Marrow boot', false)}<i class="ring1"></i><i class="ring2"></i></div></div></section>`;
-    if (p.mechanism) special += `<section><h2>Rest, pull, send.</h2><p class="lead" style="margin-top:18px">One loop moves the shoe between two fits.</p>
-      <div class="play"><div class="steps" data-steps="mech">${p.mechanism.map((m, i) => `<button type="button" data-s="${i}" aria-pressed="${i === 0}"><b>${m[0]}</b><span>${m[1]}</span></button>`).join('')}</div>
-      <div class="exp rv" data-s="0">${im('ix-base', 'Zenist Interval exploded view without the outsole', true, ratio('ix-base'))}${im('ix-sole', 'The split outsole', true, ratio('ix-sole')).replace('<img', '<img class="sole"')}
-      <i class="pt" style="left:20.2%;top:9%">1</i><i class="pt" style="left:39%;top:62%">2</i><i class="pt" style="left:74%;top:86%">3</i></div></div>
-      ${slider(p.proto, 'Mechanism prototype photo')}<p class="small note-s">${p.protoNote}</p></section>`;
+    if (p.mechanism) special += `<section class="mech" style="--bg:${p.bg};--ink:${p.ink}"><div class="mech-pin">
+        <h2 class="mech-h">Rest, pull, send.</h2>
+        <ol class="mech-steps">${p.mechanism.map((m, i) => `<li data-s="${i}"${i ? '' : ' class="on"'}><b>${m[0]}</b><span>${m[1]}</span></li>`).join('')}</ol>
+        <div class="mexp">
+          <img class="base" src="img/ix-base.webp" width="2560" height="1429" alt="Zenist Interval exploded view without the outsole" draggable="false">
+          <img class="sole" src="img/ix-sole.webp" width="1670" height="404" alt="The split outsole, which moves between rest and send" draggable="false">
+          <svg viewBox="0 0 100 55.82" aria-hidden="true">
+            <g style="--mc:var(--mx1,0)"><circle class="pt" cx="20.2" cy="5.2" r="1.5"/><text class="tx" x="20.2" y="5.8" text-anchor="middle">1</text></g>
+            <g style="--mc:var(--mx2,0)"><circle class="pt" cx="39" cy="44.6" r="1.5"/><text class="tx" x="39" y="45.2" text-anchor="middle">2</text></g>
+            <g style="--mc:var(--mx3,0)"><circle class="pt" cx="74" cy="49.5" r="1.5"/><text class="tx" x="74" y="50.1" text-anchor="middle">3</text></g>
+          </svg>
+        </div></div></section>
+      <section>${slider(p.proto, 'Mechanism prototype photo')}<p class="small note-s">${p.protoNote}</p></section>`;
     if (p.eyes) special += `<section><h2>Three kinds of eyes.</h2><div class="eyes">${p.eyes.map(e => `<div class="eye"><i></i><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}</div></section>`;
 
     root.innerHTML = `<article class="pj" style="--a:${p.bg};--ai:${p.ink}">
@@ -118,6 +126,7 @@
     </article>`;
 
     const stops = [arrive(root), wireHotspots(root, { sole: p.sole ? p.sole.spots : [] }), scenes(p, root)];
+    stops.push(mechanism(root));
     wireSliders(root);
     stops.push(OS.typeIn($('.pj-hero h1', root), p.name, 55));
     if (!still) {
@@ -144,6 +153,33 @@
     return () => stops.forEach(f => f());
   }
 
+
+  /* ================= Interval: the exploded mechanism, pinned and driven by scroll ================= */
+  function mechanism(root) {
+    const sec = $('.mech', root);
+    if (!sec) return () => {};
+    const pin = $('.mech-pin', sec), exp = $('.mexp', sec), lis = $$('.mech-steps li', sec);
+    const sm = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    let vh = root.clientHeight, raf = 0, last = -1;
+    const size = () => { vh = root.clientHeight; sec.style.setProperty('--wvh', vh + 'px'); sec.style.height = Math.round(vh * 3.2) + 'px'; };
+    const frame = () => {
+      raf = 0;
+      const top = sec.getBoundingClientRect().top - root.getBoundingClientRect().top;
+      const pr = clamp(-top / Math.max(1, sec.offsetHeight - vh));
+      pin.style.setProperty('--k', (still ? 1 : sm(pr, .2, .72)).toFixed(3));
+      exp.style.setProperty('--mx1', sm(pr, .22, .3).toFixed(2));
+      exp.style.setProperty('--mx2', sm(pr, .45, .53).toFixed(2));
+      exp.style.setProperty('--mx3', sm(pr, .72, .8).toFixed(2));
+      const st = pr < .34 ? 0 : pr < .68 ? 1 : 2;
+      if (st !== last) { last = st; lis.forEach((l, i) => l.classList.toggle('on', i === st)); }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const rs = () => { size(); kick(); };
+    size(); frame();
+    root.addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', rs);
+    return () => { root.removeEventListener('scroll', kick); removeEventListener('resize', rs); cancelAnimationFrame(raf); };
+  }
 
   /* ================= the scene flow: mood, color, details in one pinned bar ================= */
   function scenes(p, root) {
@@ -189,6 +225,8 @@
         f.style.setProperty('--fl', (rnd(i + 17) * 2 - 1).toFixed(2));
       });
     };
+    const setR = () => { if (cut && cut.naturalWidth) sec.style.setProperty('--sr', (cut.naturalWidth / cut.naturalHeight).toFixed(3)); };
+    if (cut) { cut.addEventListener('load', setR); setR(); }
     const size = () => {
       vh = root.clientHeight;
       sec.style.setProperty('--wvh', vh + 'px');

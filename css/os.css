@@ -60,10 +60,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-hei
 /* ---------- 3 wallpaper ---------- */
 .wall{position:fixed;inset:0;z-index:0;background:#f4f4f6;overflow:hidden;transition:background .6s}
 .wall img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;opacity:.9;transform:translate(calc(var(--wx,0)*-14px),calc(var(--wy,0)*-10px));transition:opacity .6s,transform 1.2s var(--ease)}
-.wall i{position:absolute;width:38vmax;aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:.28;mix-blend-mode:multiply;animation:drift 38s ease-in-out infinite alternate}
-.wall i:nth-of-type(1){background:var(--indigo);left:-16vmax;top:-20vmax}
-.wall i:nth-of-type(2){background:var(--lime);right:-16vmax;top:-16vmax;animation-duration:46s;animation-direction:alternate-reverse}
-.wall i:nth-of-type(3){background:var(--pink);right:-6vmax;bottom:-26vmax;animation-duration:52s}
+.wall i{position:absolute;width:56vmax;aspect-ratio:1;border-radius:50%;opacity:.28;mix-blend-mode:multiply;animation:drift 38s ease-in-out infinite alternate;will-change:transform;background:radial-gradient(closest-side,var(--bc) 0%,color-mix(in srgb,var(--bc) 55%,transparent) 45%,transparent 100%)!important}
+body:not([data-view="home"]) .wall i,body.win-open .wall i{animation-play-state:paused}
+.wall i:nth-of-type(1){--bc:var(--indigo);left:-25vmax;top:-29vmax}
+.wall i:nth-of-type(2){--bc:var(--lime);right:-25vmax;top:-25vmax;animation-duration:46s;animation-direction:alternate-reverse}
+.wall i:nth-of-type(3){--bc:var(--pink);right:-15vmax;bottom:-35vmax;animation-duration:52s}
 @keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.15)}}
 .wall canvas{position:absolute;inset:0;width:100%;height:100%}
 [data-theme="dark"] .wall{background:#000}

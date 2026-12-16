@@ -9,7 +9,7 @@
     page.innerHTML = `<section class="arch">
       <h2 class="arch-t">Archive</h2>
       <div class="agrid">${P.map((p, i) => `<a class="af" style="--c:${p.bg};--d:${i}" href="#${p.id}" data-cur="Open" aria-label="${p.name} — ${p.kind}">
-        <span class="af3"><span class="af-ph">${OS.pic(p)}</span><i class="af-back"></i><i class="af-front"></i></span>
+        <span class="af3"><span class="af-ph">${OS.pic(p, 'decoding="async"').replace('src="img/', 'src="img/t-')}</span><i class="af-back"></i><i class="af-front"></i></span>
         <span class="af-lab"><i>${String(i + 1).padStart(2, '0')}</i><b>${p.name}</b><small>${p.kind}</small></span></a>`).join('')}
       <div class="af soon" style="--c:#a7b0bf;--d:${N}" role="button" tabindex="0" data-cur="Soon" aria-label="PUMA SCADpro, coming soon">
         <span class="af3"><i class="af-back"></i><i class="af-front"></i></span>

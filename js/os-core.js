@@ -15,6 +15,8 @@
   const thumb = p => `img/${p.cut ? 'x-' + p.cut : p.pane}.webp`;
   const pic = (p, extra = '') => `<img src="${thumb(p)}" alt="${p.name}" draggable="false" ${p.cut ? '' : 'class="pic"'} ${extra}>`;
 
+  const warm = () => P.forEach(p => { const i = new Image(); i.decoding = 'async'; i.src = thumb(p).replace('img/', 'img/t-'); i.decode && i.decode().catch(() => {}); });
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(warm);
   const OS = window.OS = { S, P, byId, $, $$, clamp, lerp, still, fine, view, page, homeEl, thumb, pic, pages: {}, vh: 0, view_: 'home', kitHot: '' };
 
   const measure = () => { OS.vh = view.clientHeight; document.documentElement.style.setProperty('--vh', OS.vh + 'px'); };
@@ -85,7 +87,7 @@
     const fresh = win.hidden;
     $('.win-title', win).innerHTML = `${p.name}<span>${p.kind}</span>`;
     if (fresh) {
-      win.classList.remove('out'); win.hidden = false;
+      win.classList.remove('out'); win.hidden = false; body.classList.add('win-open');
       const r = win.getBoundingClientRect();
       win.style.setProperty('--ox', clamp((lastXY[0] - r.left) / r.width) * 100 + '%');
       win.style.setProperty('--oy', clamp((lastXY[1] - r.top) / r.height) * 100 + '%');
@@ -101,7 +103,7 @@
   }
   function closeWin() {
     if (win.hidden) return;
-    win.classList.add('out'); dock.classList.remove('away');
+    win.classList.add('out'); dock.classList.remove('away'); body.classList.remove('win-open');
     setTimeout(() => { win.hidden = true; win.classList.remove('out'); winDown && winDown(); winDown = null; wbody.innerHTML = ''; winId = ''; OS.theme(); }, still ? 0 : 280);
     OS.home.wake(OS.view_ === 'home');
   }
