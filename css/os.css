@@ -466,3 +466,25 @@ body.dial-open .wall i,body.dial-open #home *{animation-play-state:paused!import
   .agrid{--fw:min(40vw,168px);grid-template-columns:repeat(2,var(--fw));column-gap:26px;row-gap:36px;padding-top:34px}
   .af-lab b{font-size:14px}
 }
+
+/* compose sheet */
+#compose{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(20,20,30,.22)}
+#compose[hidden]{display:none}
+.cm-card{width:min(540px,100%);background:#fcfcfd;border-radius:16px;box-shadow:0 40px 90px -30px rgba(10,10,30,.55),inset 0 0 0 1px rgba(255,255,255,.8);overflow:hidden;color:var(--ink)}
+#compose.in .cm-card{animation:cmin .45s var(--spring)}
+@keyframes cmin{from{transform:translateY(18px) scale(.96);opacity:0}}
+.cm-bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.07)}
+.cm-bar .cm-x,.cm-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;flex:none}
+.cm-bar i{background:#febc2e}.cm-bar i+i{background:#28c840}
+.cm-bar b{flex:1;text-align:center;margin-right:52px;font-size:13px;font-weight:600}
+.cm-row{display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid rgba(0,0,0,.07)}
+.cm-row span{width:56px;font-size:13px;color:var(--soft)}
+.cm-row input{flex:1;height:42px;border:0;background:none;font:inherit;font-size:14px;color:inherit;outline:0}
+.cm-card textarea{display:block;width:100%;border:0;resize:vertical;min-height:150px;padding:14px 18px;font:inherit;font-size:14px;line-height:1.5;background:none;color:inherit;outline:0}
+.cm-act{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid rgba(0,0,0,.07)}
+.cm-act span{flex:1}
+.cm-act button{height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(0,0,0,.06);color:inherit}
+.cm-act .cm-send{background:var(--ink);color:#fff;padding:0 20px}
+.cm-act button:focus-visible,.cm-row input:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+@media (max-width:520px){.cm-act{flex-wrap:wrap}.cm-act span{display:none}.cm-act button{flex:1}}
+.note.drag{cursor:grabbing}

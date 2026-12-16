@@ -107,7 +107,7 @@
     };
     const endLasso = () => { clearTimeout(holdT); pid = null; if (!lasso) return; lasso.remove(); lasso = null; OS.selecting = false; };
     el.addEventListener('pointerdown', e => {
-      if (e.target.closest('.ico') || e.button > 0) return;
+      if (e.target.closest('.ico, .note') || e.button > 0) return;
       pid = e.pointerId; const x0 = e.clientX, y0 = e.clientY;
       if (e.pointerType === 'touch') {
         holdT = setTimeout(() => { startLasso(x0, y0); }, 320);
@@ -283,23 +283,27 @@
 
   function noteDrag() {
     const nt = $('.desk .note'); if (!nt) return;
-    let sx, sy, bx, by, down = false, moved = false;
+    let sx, sy, bx, by, down = false, moved = false, pid = null;
     nt.addEventListener('pointerdown', e => {
+      e.stopPropagation();
       if (e.button > 0 || e.target.closest('a')) return;
-      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      down = true; moved = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY;
       bx = parseFloat(nt.style.getPropertyValue('--dx')) || 0; by = parseFloat(nt.style.getPropertyValue('--dy')) || 0;
-      nt.setPointerCapture(e.pointerId);
     });
-    nt.addEventListener('pointermove', e => {
-      if (!down) return;
+    const move = e => {
+      if (!down || e.pointerId !== pid) return;
+      if (!e.buttons && e.pointerType === 'mouse') return up();
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (!moved && Math.hypot(dx, dy) < 6) return;
-      moved = true;
+      moved = true; nt.classList.add('drag');
       nt.style.setProperty('--dx', bx + dx + 'px'); nt.style.setProperty('--dy', by + dy + 'px');
-    });
-    const up = () => (down = false);
-    nt.addEventListener('pointerup', up); nt.addEventListener('pointercancel', up);
+    };
+    const up = () => { if (!down) return; down = false; pid = null; nt.classList.remove('drag'); };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
+    nt.addEventListener('click', e => { if (moved && !e.target.closest('a')) { e.preventDefault(); } });
   }
+
 
   /* read-me arrives like a notification */
   function ding() {

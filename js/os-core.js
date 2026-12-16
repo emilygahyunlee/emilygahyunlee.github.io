@@ -25,6 +25,38 @@
   const toastEl = $('#toast'); let toastT = 0;
   OS.toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); };
 
+  /* ---------- mail: every mailto link opens a compose sheet, so writing works even without a mail app ---------- */
+  OS.compose = () => {
+    let cm = $('#compose');
+    if (!cm) {
+      cm = document.createElement('div'); cm.id = 'compose'; cm.hidden = true;
+      cm.innerHTML = `<form class="cm-card" role="dialog" aria-modal="true" aria-labelledby="cm-t">
+        <div class="cm-bar"><button type="button" class="cm-x" aria-label="Close"></button><i></i><i></i><b id="cm-t">New message</b></div>
+        <label class="cm-row"><span>To</span><input value="${S.email}" readonly></label>
+        <label class="cm-row"><span>Subject</span><input name="su" placeholder="Hi Gahyun" autocomplete="off"></label>
+        <textarea name="body" rows="7" placeholder="Write your message"></textarea>
+        <div class="cm-act"><button type="button" class="cm-copy">Copy address</button><span></span>
+          <button type="button" class="cm-gm">Send with Gmail</button><button type="submit" class="cm-send">Send</button></div>
+      </form>`;
+      document.body.appendChild(cm);
+      const f = $('form', cm), close = () => { cm.hidden = true; };
+      const url = () => `mailto:${S.email}?subject=${encodeURIComponent(f.su.value)}&body=${encodeURIComponent(f.body.value)}`;
+      f.addEventListener('submit', e => { e.preventDefault(); location.href = url(); OS.toast('Opening your mail app. If nothing opens, use Send with Gmail.'); });
+      $('.cm-gm', cm).onclick = () => { window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${S.email}&su=${encodeURIComponent(f.su.value)}&body=${encodeURIComponent(f.body.value)}`, '_blank', 'noopener'); };
+      $('.cm-copy', cm).onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(S.email) : Promise.reject()).then(() => OS.toast('Email address copied.'), () => OS.toast(S.email)); };
+      $('.cm-x', cm).onclick = close;
+      cm.addEventListener('pointerdown', e => { if (e.target === cm) close(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !cm.hidden) close(); });
+    }
+    cm.hidden = false; cm.classList.remove('in'); void cm.offsetWidth; cm.classList.add('in');
+    setTimeout(() => $('[name=su]', cm).focus({ preventScroll: true }), 60);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); OS.compose();
+  });
+
   /* ---------- time in any city ---------- */
   OS.CITIES = [['Atlanta', 'America/New_York', 'ATL'], ['San Francisco', 'America/Los_Angeles', 'SF'], ['London', 'Europe/London', 'LDN'], ['Seoul', 'Asia/Seoul', 'SEL']];
   const fmt = {};
