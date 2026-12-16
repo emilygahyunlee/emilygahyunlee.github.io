@@ -324,19 +324,50 @@
   }
   function notify() {
     if (document.getElementById('ntf')) return;
+    /* first visit in a session (desktop): the note opens in the middle as a welcome card,
+       then flies up into its corner when it is closed */
+    let seen = false; try { seen = sessionStorage.getItem('gl-readme') === '1'; } catch (e) {}
+    const intro = !seen && innerWidth > 760;
     const n = document.createElement('div');
-    n.id = 'ntf'; n.className = 'glass'; n.setAttribute('role', 'status');
-    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p><p class="ntf-k">Short on time? Start here.</p><div class="ntf-go">${START.map(id => { const q = byId[id]; return `<button type="button" data-open="${q.id}"><img src="img/t-x-${q.cut}.webp" alt="" draggable="false"><span>${q.name.replace('Zenist ', '')}</span></button>`; }).join('')}</div></div><button type="button" aria-label="Tuck the note away"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    n.id = 'ntf'; n.className = 'glass' + (intro ? ' intro' : ''); n.setAttribute('role', intro ? 'dialog' : 'status');
+    if (intro) { n.setAttribute('aria-modal', 'true'); n.setAttribute('aria-label', 'Read me'); }
+    n.innerHTML = `<i aria-hidden="true"></i><div><b>Read me</b><p>${fine ? 'I hid little interactions all over this desk. Hover, drag and double-click around.' : 'Little interactions are hidden everywhere. Tap a file once to peek, twice to open.'}</p><p class="ntf-k">Short on time? Start here.</p><div class="ntf-go">${START.map(id => { const q = byId[id]; return `<button type="button" data-open="${q.id}"><img src="img/t-x-${q.cut}.webp" alt="" draggable="false"><span>${q.name.replace('Zenist ', '')}</span></button>`; }).join('')}</div><button type="button" class="ntf-ok">Look around</button></div><button type="button" class="ntf-x" aria-label="Close"><svg class="tuck" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.2 7L5.5 3.8 8.8 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="cross" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg></button>`;
+    let veil = null;
+    if (intro) { veil = document.createElement('div'); veil.id = 'ntfVeil'; document.body.appendChild(veil); }
     document.body.appendChild(n);
-    n.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) OS.open(b.dataset.open); });
     if (!still) ding();
     const tab = document.createElement('button');
     tab.id = 'ntfTab'; tab.type = 'button'; tab.hidden = true; tab.setAttribute('aria-label', 'Show the read-me note');
     tab.innerHTML = '<i></i>Read me';
     document.body.appendChild(tab);
-    $(':scope > button', n).onclick = () => { n.classList.add('gone'); setTimeout(() => { n.hidden = true; n.classList.remove('gone'); tab.hidden = false; }, 340); };
+
+    const dock = () => {
+      if (!n.classList.contains('intro')) return;
+      try { sessionStorage.setItem('gl-readme', '1'); } catch (e) {}
+      const a = n.getBoundingClientRect();
+      n.style.animation = 'none'; n.classList.remove('intro'); n.setAttribute('role', 'status'); n.removeAttribute('aria-modal');
+      const z = n.getBoundingClientRect();
+      if (!still) n.animate([
+        { transformOrigin: '0 0', transform: `translate(${a.left - z.left}px,${a.top - z.top}px) scale(${a.width / z.width})` },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: 680, easing: 'cubic-bezier(.3,1.25,.4,1)' });
+      if (veil) { veil.classList.add('out'); setTimeout(() => veil.remove(), still ? 0 : 400); }
+      removeEventListener('keydown', esc);
+    };
+    const esc = e => { if (e.key === 'Escape') dock(); };
+    if (intro) { addEventListener('keydown', esc); veil.addEventListener('click', dock); n.tabIndex = -1; setTimeout(() => n.focus({ preventScroll: true }), 300); }
+    n.addEventListener('click', e => {
+      const b = e.target.closest('[data-open]');
+      if (b) { dock(); OS.open(b.dataset.open); return; }
+      if (e.target.closest('.ntf-ok')) dock();
+    });
+    $('.ntf-x', n).onclick = () => {
+      if (n.classList.contains('intro')) return dock();
+      n.classList.add('gone'); setTimeout(() => { n.hidden = true; n.classList.remove('gone'); tab.hidden = false; }, 340);
+    };
     tab.onclick = () => { tab.hidden = true; n.hidden = false; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; };
   }
+
 
   OS.home = { init, wake };
 })();
