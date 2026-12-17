@@ -31,7 +31,7 @@
           <ol>${P.map((p, i) => `<li><button type="button" data-open="${p.id}"><i>${String(i + 1).padStart(2, '0')}</i><span class="mth">${p.cut ? `<img src="img/t-x-${p.cut}.webp" alt="" loading="lazy" draggable="false">` : `<img src="img/t-${p.pane}.webp" alt="" loading="lazy" draggable="false" class="cov">`}</span><span class="mtx"><b>${p.name}</b><small>${p.kind}</small></span></button></li>`).join('')}</ol>
           <nav class="mlinks" aria-label="More"><a href="#story">Story</a><a href="#contact">Contact</a><a href="mailto:${S.email}">Email</a></nav>
         </section>
-        <div class="note glass" data-cur="Drag"><b>Open to work</b><span>Looking for 2027 footwear and industrial design internships. Always happy to talk — <a href="mailto:${S.email}">say hi</a> or grab my <a href="files/GahyunLee_Resume.pdf" target="_blank" rel="noopener">resume</a>.</span></div>
+        <div class="note glass" data-cur="Drag"><b>Open to work</b><span>Looking for 2027 footwear and industrial design internships. Always happy to talk — <a href="mailto:${S.email}">say hi</a> or grab my <a href="files/GahyunLee_Resume.pdf?v=2026b" target="_blank" rel="noopener">resume</a>.</span></div>
       </section>
       <section class="time" aria-label="World clock"><div class="cities" role="group" aria-label="City">${OS.CITIES.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${i === 0}">${c[0]}</button>`).join('')}</div><div class="clock" aria-hidden="true"></div><p class="time-now" aria-live="polite"></p></section>
       <footer class="foot"><span>Gahyun Lee, Atlanta</span><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a><a href="mailto:${S.email}">${S.email}</a></footer>`;

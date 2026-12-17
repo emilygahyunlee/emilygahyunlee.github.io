@@ -137,7 +137,7 @@
     const T = [
       [0, 'Hi Gahyun. Where can I reach you?'],
       [1, `<a href="mailto:${S.email}">${S.email}</a><button type="button" class="copy" data-cur="Copy">Copy</button>`],
-      [0, 'Can I see your resume?'], [1, '<a href="files/GahyunLee_Resume.pdf" target="_blank" rel="noopener">Resume, PDF &#8599;</a>'],
+      [0, 'Can I see your resume?'], [1, '<a href="files/GahyunLee_Resume.pdf?v=2026b" target="_blank" rel="noopener">Resume, PDF &#8599;</a>'],
       [0, 'Are you on LinkedIn?'], [1, L.linkedin ? link(L.linkedin, 'linkedin.com/in/emilygahyunlee') : '<i>LinkedIn is coming soon.</i>'],
       [0, 'Instagram?'], [1, L.instagram ? link(L.instagram, '@gahyun_in_design') : '<i>Instagram is coming soon.</i>'],
       [0, 'Where are you based?'], [1, 'Atlanta, Georgia. I study industrial design at SCAD.']
